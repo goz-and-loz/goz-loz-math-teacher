@@ -198,8 +198,9 @@ textarea{min-height:80px; resize:vertical}
 .viewer-nav{display:flex; justify-content:space-between; align-items:center; padding:.5rem .7rem calc(.6rem + env(safe-area-inset-bottom)); background:rgba(0,0,0,.35); color:#fff; font-size:.85rem}
 
 /* ===== عزل الرياضيات ===== */
-bdi, bdi.m{ unicode-bidi:isolate; }
-bdi.m{ direction:ltr; unicode-bidi:isolate; }
+bdi{ unicode-bidi:isolate; }
+/* الأرقام العربية (AN) بتترتب من اليمين بطبيعتها، فبنفرض اتجاه LTR بالكامل على جملة الرياضيات */
+bdi.m{ direction:ltr; unicode-bidi:bidi-override; unicode-bidi:isolate-override; display:inline-block; unicode-bidi:isolate-override; }
 .m{ font-variant-numeric: tabular-nums; }
 
 /* ===== ورقة الطباعة والمعاينة ===== */

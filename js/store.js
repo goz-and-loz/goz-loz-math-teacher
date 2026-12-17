@@ -348,7 +348,7 @@ function fmtMonth(m){
   if (!m) return '';
   var names = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   var p = m.split('-');
-  return names[Number(p[1])-1] + ' ' + p[0];
+  return names[Number(p[1])-1] + ' ' + arDigits(p[0]);
 }
 function money(n){
   var v = Number(n)||0;

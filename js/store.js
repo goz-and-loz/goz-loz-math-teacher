@@ -328,7 +328,7 @@ function fmt(text){
   var s = escHtml(arDigits(text));
   return s.split(/(<[^>]*>)/).map(function(part){
     if (part.charAt(0) === '<') return part;
-    return part.replace(COMBINED, function(m){ return '<bdi class="m">' + m + '</bdi>'; });
+    return part.replace(COMBINED, function(m){ return '<bdi class="m" dir="ltr" style="direction:ltr;unicode-bidi:isolate-override;display:inline-block;white-space:nowrap">' + m + '</bdi>'; });
   }).join('');
 }
 

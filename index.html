@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مدرّس الرياضيات</title>
+<meta name="theme-color" content="#0f766e">
+<meta name="description" content="برنامج مدرّس الرياضيات للمرحلة الابتدائية: منهج 1-6، امتحانات بحلول، متابعة طلاب، تحصيل فلوس، وجداول حصص.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<div id="app" class="app">
+
+  <header class="topbar" id="topbar">
+    <button class="icon-btn" id="menuBtn" aria-label="القائمة">☰</button>
+    <div class="topbar-title" id="topTitle">مدرّس الرياضيات</div>
+    <button class="grade-chip" id="gradeChip" aria-label="الصف الحالي">—</button>
+  </header>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <nav class="tabbar" id="tabbar">
+    <a class="tab" href="#/home" data-tab="home"><span class="tab-ico">🏠</span><span>الرئيسية</span></a>
+    <a class="tab" href="#/curriculum" data-tab="curriculum"><span class="tab-ico">📚</span><span>المنهج</span></a>
+    <a class="tab" href="#/exams" data-tab="exams"><span class="tab-ico">📝</span><span>الامتحانات</span></a>
+    <a class="tab" href="#/students" data-tab="students"><span class="tab-ico">🧑‍🎓</span><span>الطلاب</span></a>
+    <a class="tab" href="#/money" data-tab="money"><span class="tab-ico">💰</span><span>الفلوس</span></a>
+  </nav>
+</div>
+
+<div class="drawer-scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden>
+  <div class="drawer-head">
+    <div class="drawer-brand">مدرّس الرياضيات</div>
+    <div class="drawer-sub" id="drawerTeacher">إعداد المدرّس</div>
+  </div>
+
+  <div class="drawer-section">
+    <div class="drawer-label">الصف</div>
+    <div class="grade-grid" id="gradeGrid"></div>
+  </div>
+
+  <nav class="drawer-nav" id="drawerNav">
+    <a href="#/home">🏠 الرئيسية</a>
+    <a href="#/curriculum">📚 المنهج والمراجعات</a>
+    <a href="#/exams">📝 الامتحانات وبنك الأسئلة</a>
+    <a href="#/students">🧑‍🎓 الطلاب والحضور</a>
+    <a href="#/sessions">🗓️ جدول الحصص</a>
+    <a href="#/money">💰 التحصيل والمتأخرات</a>
+    <a href="#/library">📖 مكتبتي (كتبي وملفاتي)</a>
+    <a href="#/settings">⚙️ الإعدادات والنسخ الاحتياطي</a>
+  </nav>
+  <div class="drawer-foot" id="storageLine"></div>
+</aside>
+
+<div class="modal-root" id="modalRoot" hidden></div>
+<div id="printRoot" class="print-only"></div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="vendor/pdf.min.js"></script>
+<script src="content/g1.js"></script>
+<script src="content/g2.js"></script>
+<script src="content/g3.js"></script>
+<script src="content/g4.js"></script>
+<script src="content/g5.js"></script>
+<script src="content/g6.js"></script>
+<script src="js/store.js"></script>
+<script src="js/pdfbox.js"></script>
+<script src="js/print.js"></script>
+<script src="js/app2.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

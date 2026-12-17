@@ -319,10 +319,10 @@ function escHtml(s){
   });
 }
 /* عزل الرياضيات: كل رقم أو معادلة داخل bdi عشان الترتيب ما يتلخبطش */
-var TOK = '(?:[٠-٩][٠-٩.,]*|[٠-٩]?[سصنعب]|[؟])';
+var TOK = '(?:[٠-٩0-9][٠-٩0-9.,]*|[٠-٩0-9]?[سصنعب]|[؟])';
 var OP = '[+\\-−×÷*/=<>≤≥٪%]';
 var EXPR_SRC = TOK + '(?:\\s*' + OP + '\\s*' + TOK + ')+';
-var NUM_SRC = '[٠-٩]+(?:[.,][٠-٩]+)?';
+var NUM_SRC = '[٠-٩0-9]+(?:[.,][٠-٩0-9]+)?';
 var COMBINED = new RegExp('(' + EXPR_SRC + ')|(' + NUM_SRC + ')', 'g');
 function fmt(text){
   var s = escHtml(arDigits(text));

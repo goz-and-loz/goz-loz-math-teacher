@@ -346,6 +346,7 @@ route('/lesson/:id', function(p){
   view.querySelectorAll('[data-open-file]').forEach(function(b){
     b.onclick = function(){ PdfBox.openViewer({fileId:b.dataset.openFile, page:Number(b.dataset.page)||1}); };
   });
+  bindReveals();
   document.getElementById('doneBtn').onclick = function(){ S.toggleLessonDone(l.id); navigate(); };
 });
 

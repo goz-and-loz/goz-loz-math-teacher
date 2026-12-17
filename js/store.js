@@ -305,7 +305,7 @@ function digitMode(){
 }
 function arDigits(v){
   var str = String(v==null?'':v);
-  if (digitMode() === 'en') return str;
+  if (digitMode() === 'en') return str.replace(/[٠-٩]/g, function(d){ return String(AR_DIGITS.indexOf(d)); });
   return str.replace(/[0-9]/g, function(d){ return AR_DIGITS.charAt(Number(d)); });
 }
 function num(n){

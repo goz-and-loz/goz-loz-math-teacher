@@ -1,5 +1,5 @@
 /* sw.js — تشغيل أوفلاين */
-var CACHE = 'math-teacher-v2';
+var CACHE = 'math-teacher-v3';
 var ASSETS = [
   './',
   'index.html',
@@ -47,9 +47,21 @@ self.addEventListener('fetch', function(e){
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
   e.respondWith(
-    caches.match(req, {ignoreSearch:true}).then(function(hit){
-      if (hit) return hit;
-      return fetch(req).then(function(res){
+    fetch(req).then(function(res){
+        if (res && res.status === 200 && res.type === 'basic'){
+          var copy = res.clone();
+          caches.open(CACHE).then(function(c){ c.put(req, copy); });
+        }
+        return res;
+      }).catch(function(){
+        return caches.match(req, {ignoreSearch:true}).then(function(hit){
+          if (hit) return hit;
+          if (req.mode === 'navigate') return caches.match('index.html');
+          return new Response('', {status:504});
+        });
+      });
+      return;
+      fetch(req).then(function(res){
         if (res && res.status === 200 && res.type === 'basic'){
           var copy = res.clone();
           caches.open(CACHE).then(function(c){ c.put(req, copy); });

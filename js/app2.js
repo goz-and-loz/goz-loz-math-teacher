@@ -2,6 +2,7 @@
 (function(){
 'use strict';
 var S = window.Store, U = window.UI, addRoute = window.__addRoute;
+var fmt = S.fmt, num = S.num;
 var esc = U.esc, GN = U.GRADE_NAMES;
 
 /* ===== أدوات مشتركة ===== */
@@ -51,10 +52,10 @@ addRoute(['exams'], function(){
       var total = S.examTotal(e);
       var res = S.resultsOf(e.id);
       html += '<div class="list-item"><div class="li-main" data-exam="' + e.id + '">' +
-        '<div class="li-title">' + esc(e.title || 'امتحان') + '</div>' +
-        '<div class="li-sub">' + (e.questions||[]).length + ' سؤال • ' + total + ' درجة' +
+        '<div class="li-title">' + fmt(e.title || 'امتحان') + '</div>' +
+        '<div class="li-sub">' + num((e.questions||[]).length) + ' سؤال • ' + num(total) + ' درجة' +
           (e.kind==='monthly' ? ' • نموذج شهري' : '') +
-          (res.length ? ' • اتصحح لـ ' + res.length + ' طالب' : '') + '</div></div>' +
+          (res.length ? ' • اتصحح لـ ' + num(res.length) + ' طالب' : '') + '</div></div>' +
         '<button class="btn xs soft" data-print="' + e.id + '">🖨️</button>' +
         '<button class="btn xs ghost" data-results="' + e.id + '">تصحيح</button></div>';
     });
@@ -102,7 +103,7 @@ addRoute(['exam', ':id'], function(p){
   var total = S.examTotal(e);
   var html = '<div class="small muted"><a href="#/exams">الامتحانات</a> › ' + esc(e.title||'') + '</div>' +
     '<div class="row between" style="margin:.2rem 0 .6rem"><h2 style="margin:0">' + esc(e.title||'امتحان') + '</h2>' +
-    '<span class="pill info">' + total + ' درجة</span></div>' +
+    '<span class="pill info">' + num(total) + ' درجة</span></div>' +
     '<div class="grid2" style="margin-bottom:.7rem">' +
       '<button class="btn ghost" id="pExam">🖨️ ورقة الامتحان</button>' +
       '<button class="btn ghost" id="pKey">🖨️ نموذج الحل</button>' +
@@ -134,7 +135,7 @@ addRoute(['exam', ':id', 'grade'], function(p){
   var byStudent = {};
   results.forEach(function(r){ byStudent[r.studentId] = r; });
   var html = '<div class="small muted"><a href="#/exams">الامتحانات</a> › ' + esc(e.title||'') + '</div>' +
-    '<h2 style="margin:.2rem 0 .6rem">تصحيح: ' + esc(e.title||'') + '</h2>';
+    '<h2 style="margin:.2rem 0 .6rem">تصحيح: ' + fmt(e.title||'') + '</h2>';
   if (!studs.length){
     html += '<div class="card"><p>مفيش طلاب في الصف ده.</p><a class="btn block" href="#/student-new">➕ ضيف طالب</a></div>';
   } else {
@@ -144,7 +145,7 @@ addRoute(['exam', ':id', 'grade'], function(p){
       var r = byStudent[st.id];
       html += '<div class="list-item"><div class="avatar">' + esc(st.name.slice(0,1)) + '</div>' +
         '<div class="li-main"><div class="li-title">' + esc(st.name) + '</div>' +
-        '<div class="li-sub">' + (r ? 'الدرجة: ' + r.score + ' من ' + r.total : 'مش متصحح') + '</div></div>' +
+        '<div class="li-sub">' + (r ? 'الدرجة: ' + fmt(r.score + ' من ' + r.total) : 'مش متصحح') + '</div></div>' +
         '<input type="number" inputmode="numeric" class="scoreInput" data-st="' + st.id + '" value="' + (r? r.score : '') + '" placeholder="—" style="width:74px;text-align:center">' +
       '</div>';
     });
@@ -181,7 +182,7 @@ addRoute(['bank'], function(){
   var bank = bankQuestions(g);
   var html = '<div class="small muted"><a href="#/exams">الامتحانات</a> › بنك الأسئلة</div>' +
     '<h2 style="margin:.2rem 0 .5rem">بنك أسئلة ' + GN[g] + '</h2>' +
-    '<p class="small muted">' + bank.length + ' سؤال من ' + S.curriculum(g).length + ' وحدة' + (exam ? ' • بتختار لـ: ' + esc(exam.title) : '') + '</p>';
+    '<p class="small muted">' + num(bank.length) + ' سؤال من ' + num(S.curriculum(g).length) + ' وحدة' + (exam ? ' • بتختار لـ: ' + esc(exam.title) : '') + '</p>';
   html += '<input type="search" id="bankSearch" placeholder="دوّر على درس أو كلمة…" style="margin:.4rem 0">';
   html += '<div id="bankList"></div>';
   if (exam) html += '<button class="btn block" id="saveExam" style="position:sticky;bottom:8px;margin-top:.6rem">احفظ الأسئلة المختارة</button>';
@@ -209,7 +210,7 @@ addRoute(['bank'], function(){
           var id = exam ? q.id : q.id;
           out += '<label class="q" style="display:block;margin:.4rem .8rem"><div class="row" style="align-items:flex-start">' +
             '<input type="checkbox" data-pick="' + esc(q.id) + '" ' + (chosen[q.id] ? 'checked' : '') + ' style="width:20px;height:20px;margin-top:.25rem">' +
-            '<span class="small" style="flex:1">' + esc(q.text) + '</span></div></label>';
+            '<span class="small" style="flex:1">' + fmt(q.text) + '</span></div></label>';
         });
       });
       out += '</div></div>';
@@ -321,8 +322,8 @@ addRoute(['student', ':id'], function(p){
     res.forEach(function(r){
       var ex = S.exam(r.examId);
       html += '<div class="row between small" style="padding:.25rem 0;border-bottom:1px solid #eef3f2">' +
-        '<span>' + esc(ex ? ex.title : 'امتحان') + '</span>' +
-        '<strong>' + r.score + '/' + r.total + ' (' + pct(r.score/(r.total||1)) + '%)</strong></div>';
+        '<span>' + fmt(ex ? ex.title : 'امتحان') + '</span>' +
+        '<strong>' + fmt(r.score + '/' + r.total) + ' (' + num(pct(r.score/(r.total||1))) + '%)</strong></div>';
     });
   }
   html += '</div>';

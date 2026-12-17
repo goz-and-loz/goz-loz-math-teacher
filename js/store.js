@@ -296,6 +296,36 @@ function storageEstimate(){
   return Promise.resolve({usage:0, quota:0});
 }
 
+
+/* ===== نصوص وأرقام ===== */
+var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+function arDigits(v){
+  return String(v==null?'':v).replace(/[0-9]/g, function(d){ return AR_DIGITS.charAt(Number(d)); });
+}
+function num(n){
+  var v = Number(n);
+  if (isNaN(v)) v = 0;
+  return arDigits(v);
+}
+function escHtml(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+  });
+}
+/* عزل الرياضيات: كل رقم أو معادلة داخل bdi عشان الترتيب ما يتلخبطش */
+var TOK = '(?:[٠-٩][٠-٩.,]*|[٠-٩]?[سصنعب]|[؟])';
+var OP = '[+\\-−×÷*/=<>≤≥٪%]';
+var EXPR_SRC = TOK + '(?:\\s*' + OP + '\\s*' + TOK + ')+';
+var NUM_SRC = '[٠-٩]+(?:[.,][٠-٩]+)?';
+var COMBINED = new RegExp('(' + EXPR_SRC + ')|(' + NUM_SRC + ')', 'g');
+function fmt(text){
+  var s = escHtml(arDigits(text));
+  return s.split(/(<[^>]*>)/).map(function(part){
+    if (part.charAt(0) === '<') return part;
+    return part.replace(COMBINED, function(m){ return '<bdi class="m">' + m + '</bdi>'; });
+  }).join('');
+}
+
 /* ===== أدوات ===== */
 function todayISO(){
   var d = new Date();
@@ -305,8 +335,8 @@ function monthISO(){ return todayISO().slice(0,7); }
 function fmtDate(iso){
   if (!iso) return '';
   var p = String(iso).split('-');
-  if (p.length < 3) return iso;
-  return p[2] + '/' + p[1] + '/' + p[0];
+  if (p.length < 3) return arDigits(iso);
+  return arDigits(p[2] + '/' + p[1] + '/' + p[0]);
 }
 function fmtMonth(m){
   if (!m) return '';
@@ -316,14 +346,15 @@ function fmtMonth(m){
 }
 function money(n){
   var v = Number(n)||0;
-  return v.toLocaleString('ar-EG', {maximumFractionDigits:2}) + ' ' + settings().currency;
+  var t = (Math.round(v*100)/100).toString();
+  return arDigits(t) + ' ' + settings().currency;
 }
 function fmtSize(b){
-  if (!b) return '0';
-  if (b < 1024) return b + ' بايت';
-  if (b < 1048576) return (b/1024).toFixed(0) + ' ك.ب';
-  if (b < 1073741824) return (b/1048576).toFixed(1) + ' م.ب';
-  return (b/1073741824).toFixed(2) + ' ج.ب';
+  if (!b) return '٠';
+  if (b < 1024) return arDigits(b) + ' بايت';
+  if (b < 1048576) return arDigits((b/1024).toFixed(0)) + ' ك.ب';
+  if (b < 1073741824) return arDigits((b/1048576).toFixed(1)) + ' م.ب';
+  return arDigits((b/1073741824).toFixed(2)) + ' ج.ب';
 }
 
 /* ===== نسخ احتياطي ===== */
@@ -363,6 +394,7 @@ window.Store = {
   library:library, addLibraryFile:addLibraryFile, updateLibraryFile:updateLibraryFile, deleteLibraryFile:deleteLibraryFile,
   idbGet:idbGet, idbPut:idbPut, idbAll:idbAll, storageEstimate:storageEstimate,
   todayISO:todayISO, monthISO:monthISO, fmtDate:fmtDate, fmtMonth:fmtMonth, money:money, fmtSize:fmtSize,
-  exportJSON:exportJSON, importJSON:importJSON, exportCSV:exportCSV
+  exportJSON:exportJSON, importJSON:importJSON, exportCSV:exportCSV,
+  fmt:fmt, num:num, arDigits:arDigits, escHtml:escHtml
 };
 })();

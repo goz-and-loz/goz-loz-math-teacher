@@ -3,6 +3,7 @@
 'use strict';
 
 var S = window.Store;
+var fmt = S.fmt, num = S.num;
 var view = document.getElementById('view');
 var GRADE_NAMES = {1:'الأول الابتدائي',2:'الثاني الابتدائي',3:'الثالث الابتدائي',4:'الرابع الابتدائي',5:'الخامس الابتدائي',6:'السادس الابتدائي'};
 
@@ -162,8 +163,8 @@ route('/home', function(){
   '</div>';
 
   html += '<div class="grid3">' +
-    '<div class="stat"><div class="num">' + students.length + '</div><div class="lbl">طالب</div></div>' +
-    '<div class="stat"><div class="num">' + todaySessions.length + '</div><div class="lbl">حصة النهاردة</div></div>' +
+    '<div class="stat"><div class="num">' + num(students.length) + '</div><div class="lbl">طالب</div></div>' +
+    '<div class="stat"><div class="num">' + num(todaySessions.length) + '</div><div class="lbl">حصة النهاردة</div></div>' +
     '<div class="stat"><div class="num" style="color:#b91c1c">' + S.money(out).replace(' ' + st.currency,'') + '</div><div class="lbl">متأخرات</div></div>' +
   '</div>';
 
@@ -222,20 +223,20 @@ route('/curriculum', function(){
 
   var totalLessons = 0, doneCount = 0;
   units.forEach(function(u){ (u.lessons||[]).forEach(function(l){ totalLessons++; if (S.lessonDone(l.id)) doneCount++; }); });
-  html += '<div class="card tight"><div class="row between"><span class="small muted">' + units.length + ' وحدة • ' + totalLessons + ' درس</span>' +
-    '<strong class="small">اتعمل ' + doneCount + ' من ' + totalLessons + '</strong></div>' +
+  html += '<div class="card tight"><div class="row between"><span class="small muted">' + num(units.length) + ' وحدة • ' + num(totalLessons) + ' درس</span>' +
+    '<strong class="small">اتعمل ' + num(doneCount) + ' من ' + num(totalLessons) + '</strong></div>' +
     '<div style="height:7px;background:#e9efee;border-radius:9px;margin-top:.4rem;overflow:hidden"><div style="height:100%;width:' + (totalLessons? Math.round(doneCount/totalLessons*100):0) + '%;background:#0f766e"></div></div></div>';
 
   units.forEach(function(u, ui2){
     var lc = (u.lessons||[]).length;
     html += '<div class="unit"><div class="unit-head" data-unit="' + ui2 + '">' +
-      '<div class="grow"><div class="u-title">' + esc(u.title) + '</div>' +
-      '<div class="small muted">' + lc + ' درس' + (u.term ? ' • الترم ' + (u.term === 1 ? 'الأول' : 'الثاني') : '') + '</div></div>' +
+      '<div class="grow"><div class="u-title">' + fmt(u.title) + '</div>' +
+      '<div class="small muted">' + num(lc) + ' درس' + (u.term ? ' • الترم ' + (u.term === 1 ? 'الأول' : 'الثاني') : '') + '</div></div>' +
       '<span class="pill info">' + (ui2+1) + '</span></div>' +
       '<div class="unit-body" data-body="' + ui2 + '" hidden>';
     (u.lessons||[]).forEach(function(l, li){
       html += '<a class="lesson-link' + (S.lessonDone(l.id) ? ' done' : '') + '" href="#/lesson/' + l.id + '">' +
-        '<span class="lesson-num">' + (li+1) + '</span><span class="grow">' + esc(l.title) + '</span>' +
+        '<span class="lesson-num">' + num(li+1) + '</span><span class="grow">' + fmt(l.title) + '</span>' +
         (S.lessonDone(l.id) ? '<span class="pill ok">تم</span>' : '') + '</a>';
     });
     html += '<div style="padding:.5rem .8rem"><a class="btn sm ghost" href="#/review/' + u.id + '">مراجعة الوحدة</a></div>';
@@ -305,16 +306,16 @@ route('/lesson/:id', function(p){
   var files = S.library(g).filter(function(f){ return f.lessonId === l.id; });
   var html = '';
 
-  html += '<div class="small muted"><a href="#/curriculum">المنهج</a> › ' + esc(u.title) + '</div>';
-  html += '<h2 style="margin:.2rem 0 .5rem">' + esc(l.title) + '</h2>';
+  html += '<div class="small muted"><a href="#/curriculum">المنهج</a> › ' + fmt(u.title) + '</div>';
+  html += '<h2 style="margin:.2rem 0 .5rem">' + fmt(l.title) + '</h2>';
 
-  html += '<div class="lesson-block"><h3>💡 فكرة الدرس</h3><p>' + (l.idea ? esc(l.idea).replace(/\n/g,'<br>') : 'مفيش شرح مكتوب للدرس ده لسه.') + '</p></div>';
+  html += '<div class="lesson-block"><h3>💡 فكرة الدرس</h3><p>' + (l.idea ? fmt(l.idea).replace(/\n/g,'<br>') : 'مفيش شرح مكتوب للدرس ده لسه.') + '</p></div>';
 
   if (l.example && (l.example.q || (l.example.steps||[]).length)){
     html += '<div class="lesson-block"><h3>✏️ مثال محلول</h3>' +
-      (l.example.q ? '<p><strong>' + esc(l.example.q) + '</strong></p>' : '') +
-      '<ol class="steps">' + (l.example.steps||[]).map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
-      (l.example.a ? '<p style="margin-top:.4rem"><strong>الإجابة: ' + esc(l.example.a) + '</strong></p>' : '') +
+      (l.example.q ? '<p><strong>' + fmt(l.example.q) + '</strong></p>' : '') +
+      '<ol class="steps">' + (l.example.steps||[]).map(function(s){ return '<li>' + fmt(s) + '</li>'; }).join('') + '</ol>' +
+      (l.example.a ? '<p style="margin-top:.4rem"><strong>الإجابة: ' + fmt(l.example.a) + '</strong></p>' : '') +
     '</div>';
   }
 
@@ -350,12 +351,12 @@ route('/lesson/:id', function(p){
 
 function questionCard(q, key){
   var sol = Array.isArray(q.solution) ? q.solution : (q.solution ? [q.solution] : []);
-  return '<div class="q"><div class="q-text">' + esc(q.text || q.q) + '</div>' +
-    ((q.choices||[]).length ? '<ul class="q-choices">' + q.choices.map(function(c,i){ return '<li>' + ['أ','ب','ج','د'][i] + ') ' + esc(c) + '</li>'; }).join('') + '</ul>' : '') +
+  return '<div class="q"><div class="q-text">' + fmt(q.text || q.q) + '</div>' +
+    ((q.choices||[]).length ? '<ul class="q-choices">' + q.choices.map(function(c,i){ return '<li>' + ['أ','ب','ج','د'][i] + ') ' + fmt(c) + '</li>'; }).join('') + '</ul>' : '') +
     '<div class="q-foot"><button class="linkbtn" data-reveal="' + key + '">اعرض طريقة الحل</button>' +
-    (q.marks ? '<span class="small muted">' + q.marks + ' درجة</span>' : '') + '</div>' +
-    '<div class="solution" id="sol-' + key + '" hidden><div class="ans">الإجابة: ' + esc(q.answer || q.a || '') + '</div>' +
-      (sol.length ? '<ol class="steps">' + sol.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' : '') +
+    (q.marks ? '<span class="small muted">' + num(q.marks) + ' درجة</span>' : '') + '</div>' +
+    '<div class="solution" id="sol-' + key + '" hidden><div class="ans">الإجابة: ' + fmt(q.answer || q.a || '') + '</div>' +
+      (sol.length ? '<ol class="steps">' + sol.map(function(s){ return '<li>' + fmt(s) + '</li>'; }).join('') + '</ol>' : '') +
     '</div></div>';
 }
 function bindReveals(scope){
@@ -380,9 +381,9 @@ route('/review/:unitId', function(p){
   var qs = [];
   (u.lessons||[]).forEach(function(l){ (l.questions||[]).forEach(function(q){ qs.push(q); }); });
   var html = '<div class="small muted"><a href="#/curriculum">المنهج</a> › ' + esc(u.title) + '</div>' +
-    '<h2 style="margin:.2rem 0 .6rem">مراجعة ' + esc(u.title) + '</h2>';
+    '<h2 style="margin:.2rem 0 .6rem">مراجعة ' + fmt(u.title) + '</h2>';
   if ((u.summary||[]).length){
-    html += '<div class="lesson-block"><h3>📌 أهم النقاط</h3><ul>' + u.summary.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></div>';
+    html += '<div class="lesson-block"><h3>📌 أهم النقاط</h3><ul>' + u.summary.map(function(s){ return '<li>' + fmt(s) + '</li>'; }).join('') + '</ul></div>';
   }
   if (qs.length){
     html += '<div class="lesson-block"><h3>🧮 تدريبات المراجعة (' + Math.min(qs.length, 12) + ')</h3>';

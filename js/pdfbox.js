@@ -1,4 +1,4 @@
-/* pdfbox.js — تحليل ملفات الكتب داخل الجهاز + عارض الصفحات */
+/* pdfbox.js - تحليل ملفات الكتب داخل الجهاز + عارض الصفحات */
 (function(){
 'use strict';
 
@@ -101,7 +101,7 @@ function analyze(blob, onProgress){
                 lines.forEach(function(l){
                   var m = l.text.match(/^(.*?)[\s.·•]*([0-9\u0660-\u0669]{1,3})$/);
                   if (m && m[1] && m[1].length > 2){
-                    var title = cleanTitle(m[1]).replace(/^[-–—•·]+/,'');
+                    var title = cleanTitle(m[1]).replace(/^[-–-•·]+/,'');
                     if (title.length > 2 && !TOC_WORDS.some(function(w){ return title.indexOf(w) !== -1; })){
                       entries.push({title:title, page: parseInt(m[2].replace(/[\u0660-\u0669]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }), 10)});
                     }

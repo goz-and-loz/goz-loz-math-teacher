@@ -1,4 +1,4 @@
-/* app.js — واجهة البرنامج */
+/* app.js - واجهة البرنامج */
 (function(){
 'use strict';
 

@@ -1,4 +1,4 @@
-/* app2.js — الامتحانات، الطلاب، الحصص، الفلوس، المكتبة، الإعدادات */
+/* app2.js - الامتحانات، الطلاب، الحصص، الفلوس، المكتبة، الإعدادات */
 (function(){
 'use strict';
 var S = window.Store, U = window.UI, addRoute = window.__addRoute;
@@ -146,7 +146,7 @@ addRoute(['exam', ':id', 'grade'], function(p){
       html += '<div class="list-item"><div class="avatar">' + esc(st.name.slice(0,1)) + '</div>' +
         '<div class="li-main"><div class="li-title">' + esc(st.name) + '</div>' +
         '<div class="li-sub">' + (r ? 'الدرجة: ' + fmt(r.score + ' من ' + r.total) : 'مش متصحح') + '</div></div>' +
-        '<input type="number" inputmode="numeric" class="scoreInput" data-st="' + st.id + '" value="' + (r? r.score : '') + '" placeholder="—" style="width:74px;text-align:center">' +
+        '<input type="number" inputmode="numeric" class="scoreInput" data-st="' + st.id + '" value="' + (r? r.score : '') + '" placeholder="-" style="width:74px;text-align:center">' +
       '</div>';
     });
     html += '</div>';
@@ -276,7 +276,7 @@ addRoute(['student-new'], function(){
   U.setTitle('طالب جديد');
   var g = S.grade();
   var v = document.getElementById('view');
-  v.innerHTML = '<h2>طالب جديد — ' + GN[g] + '</h2>';
+  v.innerHTML = '<h2>طالب جديد - ' + GN[g] + '</h2>';
   U.openForm({title:'بيانات الطالب', fields:[
     {name:'name', label:'الاسم'},
     {name:'phone', label:'تليفون الطالب/ولي الأمر', type:'tel', inputmode:'tel'},
@@ -334,7 +334,7 @@ addRoute(['student', ':id'], function(p){
     var last = att.slice(0,8);
     html += last.map(function(a){
       var lbl = {present:'حاضر', absent:'غايب', late:'متأخر', excused:'بعذر'}[a.status] || a.status;
-      return '<span class="pill ' + (a.status==='present'?'ok':(a.status==='absent'?'bad':'warn')) + '" style="margin:0 0 .3rem .3rem">' + S.fmtDate(a.date) + ' — ' + lbl + '</span>';
+      return '<span class="pill ' + (a.status==='present'?'ok':(a.status==='absent'?'bad':'warn')) + '" style="margin:0 0 .3rem .3rem">' + S.fmtDate(a.date) + ' - ' + lbl + '</span>';
     }).join('');
   }
   html += '</div>';
@@ -368,7 +368,7 @@ addRoute(['student', ':id'], function(p){
     }});
   };
   document.getElementById('payBtn').onclick = function(){
-    U.openForm({title:'تسجيل دفعة — ' + st.name, fields:[
+    U.openForm({title:'تسجيل دفعة - ' + st.name, fields:[
       {name:'amount', label:'المبلغ', type:'number', inputmode:'numeric', value: st.plan==='monthly' ? (st.fee || S.monthlyFor(st.grade)) : (st.fee || S.priceFor(st.grade))},
       {name:'kind', label:'النوع', type:'select', options:[{value:'month',label:'شهري'},{value:'lesson',label:'حصة'},{value:'other',label:'حاجة تانية'}]},
       {name:'forMonth', label:'عن شهر', type:'month', value:S.monthISO()},
@@ -460,7 +460,7 @@ addRoute(['sessions'], function(){
       {name:'date', label:'التاريخ', type:'date', value:S.todayISO()},
       {name:'time', label:'الساعة', type:'time', value:'16:00'},
       {name:'title', label:'اسم الحصة'},
-      {name:'lessonId', label:'الدرس', type:'select', options:[{value:'', label:'— بدون —'}].concat(lessons.map(function(x){ return {value:x.lesson.id, label:x.lesson.title}; }))}
+      {name:'lessonId', label:'الدرس', type:'select', options:[{value:'', label:'- بدون -'}].concat(lessons.map(function(x){ return {value:x.lesson.id, label:x.lesson.title}; }))}
     ], onSave:function(vals){
       var se = S.addSession({grade:g, date:vals.date, time:vals.time, title:vals.title, lessonId:vals.lessonId||null});
       location.hash = '#/session/' + se.id;
@@ -476,7 +476,7 @@ addRoute(['session', ':id'], function(p){
   var att = S.attendanceFor(se.id);
   var rec = att ? Object.assign({}, att.records) : {};
   var html = '<div class="small muted"><a href="#/sessions">الحصص</a> › ' + S.fmtDate(se.date) + '</div>' +
-    '<h2 style="margin:.2rem 0 .5rem">' + esc(se.title||'حصة') + ' — ' + S.fmtDate(se.date) + '</h2>';
+    '<h2 style="margin:.2rem 0 .5rem">' + esc(se.title||'حصة') + ' - ' + S.fmtDate(se.date) + '</h2>';
   if (!studs.length){
     html += '<div class="card"><p>مفيش طلاب في الصف ده.</p><a class="btn block" href="#/student-new">➕ ضيف طالب</a></div>';
   } else {
@@ -568,7 +568,7 @@ addRoute(['money'], function(){
   v.querySelectorAll('[data-pay]').forEach(function(b){
     b.onclick = function(){
       var st = S.student(b.dataset.pay);
-      U.openForm({title:'تحصيل — ' + st.name, fields:[
+      U.openForm({title:'تحصيل - ' + st.name, fields:[
         {name:'amount', label:'المبلغ', type:'number', inputmode:'numeric', value: st.plan==='monthly' ? (st.fee||S.monthlyFor(st.grade)) : (st.fee||S.priceFor(st.grade))},
         {name:'kind', label:'النوع', type:'select', options:[{value:'month',label:'شهري'},{value:'lesson',label:'حصة'},{value:'other',label:'حاجة تانية'}]},
         {name:'forMonth', label:'عن شهر', type:'month', value:S.monthISO()},
@@ -592,9 +592,9 @@ addRoute(['money'], function(){
   document.getElementById('printReport').onclick = function(){
     var rows = debtors.map(function(st){
       var m = S.studentMoney(st);
-      return '<tr><td>' + esc(st.name) + '</td><td>' + esc(st.phone||'') + '</td><td>' + S.money(m.rest) + '</td><td>' + (m.unpaidMonths.map(function(x){ return S.fmtMonth(x.month); }).join('، ') || '—') + '</td></tr>';
+      return '<tr><td>' + esc(st.name) + '</td><td>' + esc(st.phone||'') + '</td><td>' + S.money(m.rest) + '</td><td>' + (m.unpaidMonths.map(function(x){ return S.fmtMonth(x.month); }).join('، ') || '-') + '</td></tr>';
     }).join('');
-    Print.custom('تقرير المتأخرات — ' + GN[g],
+    Print.custom('تقرير المتأخرات - ' + GN[g],
       '<table style="width:100%;border-collapse:collapse;font-size:11pt"><thead><tr style="background:#eee">' +
       '<th style="border:1px solid #999;padding:4px">الطالب</th><th style="border:1px solid #999;padding:4px">التليفون</th>' +
       '<th style="border:1px solid #999;padding:4px">المتبقي</th><th style="border:1px solid #999;padding:4px">شهور ناقصة</th></tr></thead><tbody>' +
@@ -610,7 +610,7 @@ addRoute(['library'], function(){
   var g = S.grade();
   var files = S.library(g);
   var used = files.reduce(function(a,f){ return a + (f.size||0); }, 0);
-  var html = '<h2 style="margin:0 0 .2rem">مكتبتي — ' + GN[g] + '</h2>' +
+  var html = '<h2 style="margin:0 0 .2rem">مكتبتي - ' + GN[g] + '</h2>' +
     '<p class="small muted">ارفع كتبك وملفاتك (PDF أو صور). بتتخزن على جهازك بس ومش بتترفع على أي سيرفر.</p>';
 
   html += '<div class="card"><input type="file" id="fileInput" accept="application/pdf,image/*" multiple style="display:none">' +
@@ -650,7 +650,7 @@ addRoute(['library'], function(){
           S.addLibraryFile(rec);
           status.innerHTML = '<div class="card tight"><div class="small">بيتحلل: ' + esc(file.name) + '…</div></div>';
           if (rec.type.indexOf('pdf') === -1) return null;
-          return PdfBox.analyze(file, function(msg){ status.innerHTML = '<div class="card tight"><div class="small">' + esc(file.name) + ' — ' + esc(msg) + '</div></div>'; })
+          return PdfBox.analyze(file, function(msg){ status.innerHTML = '<div class="card tight"><div class="small">' + esc(file.name) + ' - ' + esc(msg) + '</div></div>'; })
             .then(function(res){
               S.updateLibraryFile(rec.id, {pages:res.pages, sections:res.sections, method:res.method});
               return res;

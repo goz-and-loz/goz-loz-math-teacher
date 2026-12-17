@@ -1,4 +1,4 @@
-/* store.js — التخزين المحلي والبيانات */
+/* store.js - التخزين المحلي والبيانات */
 (function(){
 'use strict';
 
@@ -65,7 +65,7 @@ function save(){
     return true;
   } catch(e){
     // مساحة ممتلئة
-    if (window.UI && UI.toast) UI.toast('مساحة التخزين اتملت — اعمل نسخة احتياطية واحذف ملفات من المكتبة');
+    if (window.UI && UI.toast) UI.toast('مساحة التخزين اتملت - اعمل نسخة احتياطية واحذف ملفات من المكتبة');
     return false;
   }
 }

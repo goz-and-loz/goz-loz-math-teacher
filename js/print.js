@@ -1,4 +1,4 @@
-/* print.js — طباعة نماذج الامتحانات ونماذج الحل + معاينة قبل الطباعة */
+/* print.js - طباعة نماذج الامتحانات ونماذج الحل + معاينة قبل الطباعة */
 (function(){
 'use strict';
 
@@ -16,8 +16,8 @@ function head(exam, subtitle){
   return '<div class="sheet-head">' +
     '<h1>' + fmt(exam.title || 'امتحان') + '</h1>' +
     '<div class="sheet-meta">' +
-      '<span>المادة: الرياضيات — الصف ' + fmt(gradeName(exam.grade)) + '</span>' +
-      '<span>' + (s.teacherName ? 'المدرّس: ' + fmt(s.teacherName) : '') + (s.school ? ' — ' + fmt(s.school) : '') + '</span>' +
+      '<span>المادة: الرياضيات - الصف ' + fmt(gradeName(exam.grade)) + '</span>' +
+      '<span>' + (s.teacherName ? 'المدرّس: ' + fmt(s.teacherName) : '') + (s.school ? ' - ' + fmt(s.school) : '') + '</span>' +
     '</div>' +
     '<div class="sheet-meta" style="margin-top:4px">' +
       '<span>الاسم: .................................................</span>' +
@@ -54,7 +54,7 @@ function questionList(exam, withSolution){
 
 function examPaperHTML(exam){
   return '<div class="sheet">' + head(exam) + questionList(exam, false) +
-    '<div class="sheet-foot">بالتوفيق — ' + fmt(Store.settings().teacherName || '') + '</div></div>';
+    '<div class="sheet-foot">بالتوفيق - ' + fmt(Store.settings().teacherName || '') + '</div></div>';
 }
 function answerKeyHTML(exam){
   return '<div class="sheet">' + head(exam, 'نموذج الحل') + questionList(exam, true) + '</div>';
@@ -80,8 +80,8 @@ function preview(html, title){
   wrap.querySelector('#pvPrint').onclick = function(){ setTimeout(function(){ window.print(); }, 80); };
 }
 
-function examPaper(exam){ preview(examPaperHTML(exam), 'ورقة الامتحان — ' + (exam.title||'')); }
-function answerKey(exam){ preview(answerKeyHTML(exam), 'نموذج الحل — ' + (exam.title||'')); }
+function examPaper(exam){ preview(examPaperHTML(exam), 'ورقة الامتحان - ' + (exam.title||'')); }
+function answerKey(exam){ preview(answerKeyHTML(exam), 'نموذج الحل - ' + (exam.title||'')); }
 function both(exam){ preview(examPaperHTML(exam) + answerKeyHTML(exam), 'الامتحان ونموذج الحل'); }
 
 function custom(title, bodyHtml){

@@ -1,8 +1,8 @@
-/* content/g5.js — منهج الصف الخامس الابتدائي (رياضيات) */
+/* content/g5.js - منهج الصف الخامس الابتدائي (رياضيات) */
 window.CURRICULUM = window.CURRICULUM || {};
 window.CURRICULUM[5] = {
   grade: 5,
-  source: 'مقرر وزارة التربية والتعليم — الرياضيات، الصف الخامس الابتدائي',
+  source: 'مقرر وزارة التربية والتعليم - الرياضيات، الصف الخامس الابتدائي',
   units: [
     { id:'g5u1', title:'القيمة المكانية للأعداد العشرية وحسابها', term:1, summary:['الأعشار والأجزاء من مائة وألف.','بنحاذي الفاصلة عند الجمع والطرح.'], lessons:[
       { id:'g5u1l1', title:'الكسور العشرية حتى جزء من الألف', idea:'٣ خانات بعد الفاصلة = أجزاء من ألف.', example:{q:'٠.٢٤٦ ككسر', steps:['٢٤٦ من ألف.'], a:'٢٤٦/١٠٠٠'}, questions:[
@@ -148,7 +148,7 @@ window.CURRICULUM[5] = {
     ]}
   ],
   exams: [
-    { title:'امتحان شهر أكتوبر — الصف الخامس', term:1, questions:[
+    { title:'امتحان شهر أكتوبر - الصف الخامس', term:1, questions:[
       {text:'٤.٦٥ + ٣.٤٨ = ؟', answer:'٨.١٣', solution:['٥+٨=١٣ نكتب ٣ ونحمل ١.','٦+٤+١=١١ نكتب ١ ونحمل ١.','٤+٣+١=٨.'], marks:3},
       {text:'٦.٣ − ٢.٧ = ؟', answer:'٣.٦', solution:['١٣−٧=٦.','٥−٢=٣.'], marks:2},
       {text:'ع.م.أ (١٨، ٢٤)', answer:'٦', solution:['المشترك ٢×٣.'], marks:2},
@@ -158,7 +158,7 @@ window.CURRICULUM[5] = {
       {text:'٣ + ٢ × (٤ + ١)', answer:'١٣', solution:['٥ داخل القوس.','٢×٥=١٠.','٣+١٠.'], marks:2},
       {text:'حلّل ٢٤ لعوامل أولية', answer:'٢×٢×٢×٣', solution:['٢٤=٨×٣.'], marks:2}
     ]},
-    { title:'امتحان شهر نوفمبر — الصف الخامس', term:1, questions:[
+    { title:'امتحان شهر نوفمبر - الصف الخامس', term:1, questions:[
       {text:'٤٦ × ٢٣ = ؟', answer:'١٠٥٨', solution:['١٣٨+٩٢٠.'], marks:3},
       {text:'٨٤٦ ÷ ٣ = ؟', answer:'٢٨٢', solution:['٨÷٣=٢ والباقي ٢، ٢٤÷٣=٨، ٦÷٣=٢.'], marks:3},
       {text:'١٤٤ ÷ ١٢ = ؟', answer:'١٢', solution:['١٢×١٢=١٤٤.'], marks:2},
@@ -168,7 +168,7 @@ window.CURRICULUM[5] = {
       {text:'قرّب ٣.٤٧ لأقرب عشر', answer:'٣.٥', solution:['المئات ٧.'], marks:1},
       {text:'١.٥ كجم بـ٤٠ للكيلو، التكلفة؟', answer:'٦٠', solution:['١.٥×٤٠.'], marks:2}
     ]},
-    { title:'امتحان نصف العام — الصف الخامس', term:1, questions:[
+    { title:'امتحان نصف العام - الصف الخامس', term:1, questions:[
       {text:'٥٤ × ٣٢ = ؟', answer:'١٧٢٨', solution:['١٠٨+١٦٢٠.'], marks:3},
       {text:'٢٥٦ ÷ ١٦ = ؟', answer:'١٦', solution:['١٦×١٦.'], marks:2},
       {text:'٩.٦ ÷ ٣ = ؟', answer:'٣.٢', solution:['٩÷٣=٣، ٦÷٣=٢.'], marks:2},

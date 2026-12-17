@@ -1,8 +1,8 @@
-/* content/g4.js — منهج الصف الرابع الابتدائي (رياضيات) */
+/* content/g4.js - منهج الصف الرابع الابتدائي (رياضيات) */
 window.CURRICULUM = window.CURRICULUM || {};
 window.CURRICULUM[4] = {
   grade: 4,
-  source: 'مقرر وزارة التربية والتعليم — الرياضيات، الصف الرابع الابتدائي',
+  source: 'مقرر وزارة التربية والتعليم - الرياضيات، الصف الرابع الابتدائي',
   units: [
     { id:'g4u1', title:'القيمة المكانية', term:1, summary:['كل خانة قيمتها ١٠ أضعاف اللي على يمينها.','بنقارن من أكبر خانة.','التقريب بيعتمد على الخانة اللي بعد المطلوب.'], lessons:[
       { id:'g4u1l1', title:'الأعداد الكبيرة', idea:'الأعداد بتوصل للملايين وبنقرأها بالمجموعات (ألوف ثم ملايين).', example:{q:'في ٧٨٤٣٢٠١ قيمة ٧', steps:['٧ في خانة الملايين.'], a:'٧٠٠٠٠٠٠'}, questions:[
@@ -239,7 +239,7 @@ window.CURRICULUM[4] = {
     ]}
   ],
   exams: [
-    { title:'امتحان شهر أكتوبر — الصف الرابع', term:1, questions:[
+    { title:'امتحان شهر أكتوبر - الصف الرابع', term:1, questions:[
       {text:'٤٦٨ + ٢٧٥ = ؟', answer:'٧٤٣', solution:['٨+٥=١٣ نكتب ٣ ونحمل ١.','٦+٧+١=١٤ نكتب ٤ ونحمل ١.','٤+٢+١=٧.'], marks:3},
       {text:'٦٠٣ − ٢٤٧ = ؟', answer:'٣٥٦', solution:['١٣−٧=٦.','٩−٤=٥.','٥−٢=٣.'], marks:3},
       {text:'ع.م.أ (١٢، ١٨)', answer:'٦', solution:['أكبر عامل مشترك.'], marks:2},
@@ -249,7 +249,7 @@ window.CURRICULUM[4] = {
       {text:'٣ كم = كام متر؟', answer:'٣٠٠٠', solution:['×١٠٠٠.'], marks:1},
       {text:'م.م.أ (٤، ٦)', answer:'١٢', solution:['أصغر مشترك.'], marks:1}
     ]},
-    { title:'امتحان شهر نوفمبر — الصف الرابع', term:1, questions:[
+    { title:'امتحان شهر نوفمبر - الصف الرابع', term:1, questions:[
       {text:'٣٤ × ٢٣ = ؟', answer:'٧٨٢', solution:['١٠٢+٦٨٠.'], marks:3},
       {text:'٨٦٤ ÷ ٤ = ؟', answer:'٢١٦', solution:['٨÷٤=٢، ٦÷٤=١ والباقي ٢، ٢٤÷٤=٦.'], marks:3},
       {text:'٥٤٣٢ − ٢٨٧٦ = ؟', answer:'٢٥٥٦', solution:['استلاف متكرر.'], marks:3},
@@ -259,7 +259,7 @@ window.CURRICULUM[4] = {
       {text:'١.٥ كم + ٧٥٠ م', answer:'٢٢٥٠ م', solution:['١٥٠٠+٧٥٠.'], marks:2},
       {text:'محيط مربع ضلعه ٧', answer:'٢٨', solution:['٧×٤.'], marks:1}
     ]},
-    { title:'امتحان نصف العام — الصف الرابع', term:1, questions:[
+    { title:'امتحان نصف العام - الصف الرابع', term:1, questions:[
       {text:'٤٥ × ٣٢ = ؟', answer:'١٤٤٠', solution:['٩٠+١٣٥٠.'], marks:3},
       {text:'٧٤٥ ÷ ٥ = ؟', answer:'١٤٩', solution:['١٤٩.'], marks:3},
       {text:'١٢٣ × ١١ = ؟', answer:'١٣٥٣', solution:['١٢٣+١٢٣٠.'], marks:2},

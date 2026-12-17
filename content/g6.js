@@ -1,8 +1,8 @@
-/* content/g6.js — منهج الصف السادس الابتدائي (رياضيات) */
+/* content/g6.js - منهج الصف السادس الابتدائي (رياضيات) */
 window.CURRICULUM = window.CURRICULUM || {};
 window.CURRICULUM[6] = {
   grade: 6,
-  source: 'مقرر وزارة التربية والتعليم — الرياضيات، الصف السادس الابتدائي',
+  source: 'مقرر وزارة التربية والتعليم - الرياضيات، الصف السادس الابتدائي',
   units: [
     { id:'g6u1', title:'قابلية القسمة والعوامل والمضاعفات', term:1, summary:['قواعد القسمة على ٢، ٣، ٥، ٩، ١٠.','ع.م.أ وم.م.أ بالتحليل لعوامل أولية.'], lessons:[
       { id:'g6u1l1', title:'قابلية القسمة', idea:'عدد يقبل القسمة على ٣ لو مجموع أرقامه يقبل القسمة على ٣.', example:{q:'هل ٢٤٣ يقبل القسمة على ٣؟', steps:['٢+٤+٣ = ٩.', '٩ ÷ ٣ = ٣.'], a:'أيوه'}, questions:[
@@ -161,7 +161,7 @@ window.CURRICULUM[6] = {
     ]}
   ],
   exams: [
-    { title:'امتحان شهر أكتوبر — الصف السادس', term:1, questions:[
+    { title:'امتحان شهر أكتوبر - الصف السادس', term:1, questions:[
       {text:'حلّل ٧٢ لعوامل أولية', answer:'٢×٢×٢×٣×٣', solution:['٧٢=٨×٩.'], marks:2},
       {text:'ع.م.أ (٢٤، ٣٦)', answer:'١٢', solution:['٢²×٣.'], marks:2},
       {text:'م.م.أ (١٢، ١٨)', answer:'٣٦', solution:['٢²×٣².'], marks:2},
@@ -171,7 +171,7 @@ window.CURRICULUM[6] = {
       {text:'س + ٧ = ١٥، س = ؟', answer:'٨', solution:['١٥−٧.'], marks:1},
       {text:'متوسط ٣، ٥، ٧، ٩', answer:'٦', solution:['٢٤÷٤.'], marks:2}
     ]},
-    { title:'امتحان شهر نوفمبر — الصف السادس', term:1, questions:[
+    { title:'امتحان شهر نوفمبر - الصف السادس', term:1, questions:[
       {text:'٢ + ٣² × ٢', answer:'٢٠', solution:['٩×٢=١٨.','٢+١٨.'], marks:2},
       {text:'حل: ٢س > ١٠', answer:'س > ٥', solution:['÷٢.'], marks:2},
       {text:'٣(س + ٢) = ؟', answer:'٣س + ٦', solution:['توزيع.'], marks:2},
@@ -181,7 +181,7 @@ window.CURRICULUM[6] = {
       {text:'قابلية القسمة: ٣٧٢ على ٩؟', answer:'لا', solution:['٣+٧+٢=١٢ لا يقبل على ٩.'], marks:2},
       {text:'منوال ٢، ٣، ٣، ٥', answer:'٣', solution:['الأكثر تكرارًا.'], marks:1}
     ]},
-    { title:'امتحان نصف العام — الصف السادس', term:1, questions:[
+    { title:'امتحان نصف العام - الصف السادس', term:1, questions:[
       {text:'ع.م.أ (٣٠، ٤٥)', answer:'١٥', solution:['٣×٥.'], marks:2},
       {text:'م.م.أ (٨، ١٢)', answer:'٢٤', solution:['٢³×٣.'], marks:2},
       {text:'(٢ + ٣)²', answer:'٢٥', solution:['٥².'], marks:2},

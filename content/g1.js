@@ -1,8 +1,8 @@
-/* content/g1.js — منهج الصف الأول الابتدائي (رياضيات) */
+/* content/g1.js - منهج الصف الأول الابتدائي (رياضيات) */
 window.CURRICULUM = window.CURRICULUM || {};
 window.CURRICULUM[1] = {
   grade: 1,
-  source: 'مقرر وزارة التربية والتعليم — الرياضيات، الصف الأول الابتدائي',
+  source: 'مقرر وزارة التربية والتعليم - الرياضيات، الصف الأول الابتدائي',
   units: [
     {
       id: 'g1u1', title: 'الأعداد حتى ١٠', term: 1,
@@ -328,7 +328,7 @@ window.CURRICULUM[1] = {
   ],
   exams: [
     {
-      title: 'امتحان شهر أكتوبر — الصف الأول', term: 1,
+      title: 'امتحان شهر أكتوبر - الصف الأول', term: 1,
       questions: [
         { text: 'عدّ: 🍎🍎🍎🍎🍎', answer: '٥', solution: ['بنعد العناصر واحدة واحدة.', 'عددهم ٥.'], marks: 1 },
         { text: '٤ + ٣ = ؟', answer: '٧', solution: ['من ٤ نعد ٣ خطوات: ٥، ٦، ٧.'], marks: 1 },
@@ -341,7 +341,7 @@ window.CURRICULUM[1] = {
       ]
     },
     {
-      title: 'امتحان شهر نوفمبر — الصف الأول', term: 1,
+      title: 'امتحان شهر نوفمبر - الصف الأول', term: 1,
       questions: [
         { text: '١٠ = ٧ + ؟', answer: '٣', solution: ['١٠ − ٧ = ٣.'], marks: 1 },
         { text: '٨ + ٤ = ؟', answer: '١٢', solution: ['٨ + ٢ = ١٠، والباقي ٢، يبقى ١٢.'], marks: 2 },
@@ -354,7 +354,7 @@ window.CURRICULUM[1] = {
       ]
     },
     {
-      title: 'امتحان نصف العام — الصف الأول', term: 1,
+      title: 'امتحان نصف العام - الصف الأول', term: 1,
       questions: [
         { text: 'اكتب العدد اللي قبل ١٠', answer: '٩', solution: ['قبل ١٠ هو ٩.'], marks: 1 },
         { text: '٦ + ٦ = ؟', answer: '١٢', solution: ['٦ + ٤ = ١٠، والباقي ٢ = ١٢.'], marks: 2 },
@@ -367,7 +367,7 @@ window.CURRICULUM[1] = {
       ]
     },
     {
-      title: 'امتحان شهر مارس — الصف الأول (الترم الثاني)', term: 2,
+      title: 'امتحان شهر مارس - الصف الأول (الترم الثاني)', term: 2,
       questions: [
         { text: 'شكل عنده ٤ أضلاع متساوية', choices: ['مربع', 'مثلث', 'دائرة'], answer: 'مربع', solution: ['المربع ٤ أضلاع متساوية.'], marks: 1 },
         { text: '٨ + ٧ = ؟', answer: '١٥', solution: ['٨ + ٢ = ١٠، والباقي ٥، يبقى ١٥.'], marks: 2 },

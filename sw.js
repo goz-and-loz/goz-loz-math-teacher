@@ -1,5 +1,5 @@
-/* sw.js — تشغيل أوفلاين */
-var CACHE = 'math-teacher-v3';
+/* sw.js — تشغيل أوفلاين + تحديث فوري */
+var CACHE = 'math-teacher-v4';
 var ASSETS = [
   './',
   'index.html',
@@ -44,30 +44,20 @@ self.addEventListener('activate', function(e){
 self.addEventListener('fetch', function(e){
   var req = e.request;
   if (req.method !== 'GET') return;
-  var url = new URL(req.url);
+  var url;
+  try { url = new URL(req.url); } catch(err) { return; }
   if (url.origin !== location.origin) return;
+
   e.respondWith(
     fetch(req).then(function(res){
-        if (res && res.status === 200 && res.type === 'basic'){
-          var copy = res.clone();
-          caches.open(CACHE).then(function(c){ c.put(req, copy); });
-        }
-        return res;
-      }).catch(function(){
-        return caches.match(req, {ignoreSearch:true}).then(function(hit){
-          if (hit) return hit;
-          if (req.mode === 'navigate') return caches.match('index.html');
-          return new Response('', {status:504});
-        });
-      });
-      return;
-      fetch(req).then(function(res){
-        if (res && res.status === 200 && res.type === 'basic'){
-          var copy = res.clone();
-          caches.open(CACHE).then(function(c){ c.put(req, copy); });
-        }
-        return res;
-      }).catch(function(){
+      if (res && res.status === 200 && res.type === 'basic'){
+        var copy = res.clone();
+        caches.open(CACHE).then(function(c){ c.put(req, copy); }).catch(function(){});
+      }
+      return res;
+    }).catch(function(){
+      return caches.match(req, {ignoreSearch:true}).then(function(hit){
+        if (hit) return hit;
         if (req.mode === 'navigate') return caches.match('index.html');
         return new Response('', {status:504});
       });

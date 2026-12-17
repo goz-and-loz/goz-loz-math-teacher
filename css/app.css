@@ -207,7 +207,7 @@ bdi.m{ direction:ltr; unicode-bidi:isolate; }
 .sheet-head{ border-bottom:2px solid #000; padding-bottom:6px; margin-bottom:10px }
 .sheet-head h1{ font-size:15pt; margin:0 0 2px }
 .sheet-meta{ display:flex; justify-content:space-between; font-size:10pt; gap:8px; flex-wrap:wrap }
-.sheet ol{ padding-right:18px; margin:8px 0 }
+.sheet ol{ padding-right:22px; margin:8px 0; list-style-type:arabic-indic }
 .sheet ol li{ margin-bottom:9px }
 .sheet .line{ border-bottom:1px dotted #555; height:22px; margin-top:6px }
 .sheet .sol{ margin-top:6px; color:#111; font-size:10.5pt }

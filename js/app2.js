@@ -230,7 +230,7 @@ addRoute(['bank'], function(){
     });
     if (!picked.length){ U.toast('اختار سؤال واحد على الأقل'); return; }
     S.updateExam(exam.id, {questions:picked});
-    U.toast('اتحفظ الامتحان (' + picked.length + ' سؤال)');
+    U.toast('اتحفظ الامتحان (' + num(picked.length) + ' سؤال)');
     location.hash = '#/exam/' + exam.id;
   };
 });
@@ -306,7 +306,7 @@ addRoute(['student', ':id'], function(p){
 
   html += '<div class="grid3">' +
     '<div class="stat"><div class="num">' + present + '</div><div class="lbl">حضور</div></div>' +
-    '<div class="stat"><div class="num">' + res.length + '</div><div class="lbl">امتحان</div></div>' +
+    '<div class="stat"><div class="num">' + num(res.length) + '</div><div class="lbl">امتحان</div></div>' +
     '<div class="stat"><div class="num" style="color:' + (m.rest>0?'#b91c1c':'#15803d') + '">' + (m.rest>0 ? S.money(m.rest) : 'مظبوط') + '</div><div class="lbl">المتبقي</div></div>' +
   '</div>';
 
@@ -480,7 +480,7 @@ addRoute(['session', ':id'], function(p){
   if (!studs.length){
     html += '<div class="card"><p>مفيش طلاب في الصف ده.</p><a class="btn block" href="#/student-new">➕ ضيف طالب</a></div>';
   } else {
-    html += '<div class="card tight"><div class="row between"><span class="small muted">عدد الطلاب</span><strong>' + studs.length + '</strong></div></div>';
+    html += '<div class="card tight"><div class="row between"><span class="small muted">عدد الطلاب</span><strong>' + num(studs.length) + '</strong></div></div>';
     html += '<div class="list">';
     studs.forEach(function(st){
       var cur = rec[st.id] || 'present';
@@ -530,7 +530,7 @@ addRoute(['money'], function(){
     '<button class="btn sm soft" id="pricesBtn">الأسعار</button></div>';
   html += '<div class="grid2">' +
     '<div class="stat"><div class="num" style="color:#15803d">' + S.money(collectedMonth) + '</div><div class="lbl">اتحصّل الشهر ده</div></div>' +
-    '<div class="stat"><div class="num" style="color:#b91c1c">' + S.money(outTotal) + '</div><div class="lbl">متأخرات (' + debtors.length + ' طالب)</div></div>' +
+    '<div class="stat"><div class="num" style="color:#b91c1c">' + S.money(outTotal) + '</div><div class="lbl">متأخرات (' + num(debtors.length) + ' طالب)</div></div>' +
   '</div>';
 
   html += '<h3 style="margin:.9rem 0 .4rem">المتأخرات</h3>';
@@ -615,7 +615,7 @@ addRoute(['library'], function(){
 
   html += '<div class="card"><input type="file" id="fileInput" accept="application/pdf,image/*" multiple style="display:none">' +
     '<button class="btn block" id="pickFile">📤 ارفع كتاب أو صور</button>' +
-    '<div class="small muted" style="margin-top:.4rem">المستخدم: ' + S.fmtSize(used) + ' في ' + files.length + ' ملف</div></div>';
+    '<div class="small muted" style="margin-top:.4rem">المستخدم: ' + S.fmtSize(used) + ' في ' + num(files.length) + ' ملف</div></div>';
 
   html += '<div id="libStatus"></div>';
 
@@ -626,7 +626,7 @@ addRoute(['library'], function(){
     files.forEach(function(f){
       html += '<div class="list-item"><div class="avatar">' + (f.type && f.type.indexOf('pdf')!==-1 ? '📕' : '🖼️') + '</div>' +
         '<div class="li-main"><div class="li-title" style="font-size:.88rem">' + esc(f.name) + '</div>' +
-        '<div class="li-sub">' + S.fmtSize(f.size) + (f.pages ? ' • ' + f.pages + ' صفحة' : '') + ((f.sections||[]).length ? ' • ' + f.sections.length + ' قسم' : '') + '</div></div>' +
+        '<div class="li-sub">' + S.fmtSize(f.size) + (f.pages ? ' • ' + num(f.pages) + ' صفحة' : '') + ((f.sections||[]).length ? ' • ' + num(f.sections.length) + ' قسم' : '') + '</div></div>' +
         '<button class="btn xs soft" data-open="' + f.id + '">فتح</button>' +
         '<button class="btn xs ghost" data-split="' + f.id + '">تقسيم</button>' +
         '<button class="btn xs danger" data-del="' + f.id + '">✕</button></div>';
@@ -689,7 +689,7 @@ function openSplit(fileId){
     if (!sections.length){
       html += '<p class="small muted">مقدرتش أطلع فهرس واضح من الملف ده. اكتب الأقسام بنفسك: اسم القسم وأول صفحة فيه.</p>';
     } else {
-      html += '<p class="small">لقت ' + sections.length + ' قسم في الكتاب. راجعهم وعدّل اللي تحبه، وبعدها اربطهم بدروس المنهج.</p>';
+      html += '<p class="small">لقت ' + num(sections.length) + ' قسم في الكتاب. راجعهم وعدّل اللي تحبه، وبعدها اربطهم بدروس المنهج.</p>';
       html += '<div class="list" style="margin-bottom:.5rem">';
       sections.forEach(function(s, i){
         html += '<div class="list-item"><div class="li-main"><div class="li-title" style="font-size:.85rem">' + esc(s.title) + '</div>' +
@@ -722,7 +722,7 @@ function openSplit(fileId){
       units.push(unit);
       S.setCurriculum(g, units);
       S.updateLibraryFile(f.id, {sections:sections});
-      U.closeModal(); U.toast('اتضافت ' + sections.length + ' درس للمنهج');
+      U.closeModal(); U.toast('اتضافت ' + num(sections.length) + ' درس للمنهج');
       location.hash = '#/curriculum';
     };
   }

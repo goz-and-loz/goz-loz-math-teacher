@@ -199,8 +199,8 @@ textarea{min-height:80px; resize:vertical}
 
 /* ===== عزل الرياضيات ===== */
 bdi{ unicode-bidi:isolate; }
-/* الأرقام العربية (AN) بتترتب من اليمين بطبيعتها، فبنفرض اتجاه LTR بالكامل على جملة الرياضيات */
-bdi.m{ direction:ltr; unicode-bidi:bidi-override; unicode-bidi:isolate-override; display:inline-block; unicode-bidi:isolate-override; }
+/* الأرقام العربية (AN) بتترتب من اليمين بطبيعتها، فبنفرض LTR كامل على جملة الرياضيات */
+bdi.m{ direction:ltr; unicode-bidi:isolate-override; display:inline-block; white-space:nowrap; }
 .m{ font-variant-numeric: tabular-nums; }
 
 /* ===== ورقة الطباعة والمعاينة ===== */

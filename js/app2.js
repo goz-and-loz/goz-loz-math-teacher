@@ -750,6 +750,11 @@ addRoute(['settings'], function(){
   });
   html += '</tbody></table><button class="btn block" id="savePrices" style="margin-top:.6rem">حفظ الأسعار</button></div>';
 
+  html += '<div class="card"><h3>شكل الأرقام</h3>' +
+    '<p class="small muted">الكتب المصرية بتستخدم الأرقام العربية (٠١٢٣). لو تحب تظهر 0123 اختار اللاتينية.</p>' +
+    '<div class="row"><button class="btn grow ' + (S.digitMode()==='ar' ? '' : 'ghost') + '" id="digAr">٠١٢٣ عربية</button>' +
+    '<button class="btn grow ' + (S.digitMode()==='en' ? '' : 'ghost') + '" id="digEn">0123 لاتينية</button></div></div>';
+
   html += '<div class="card"><h3>النسخ الاحتياطي</h3>' +
     '<p class="small muted">كل البيانات على جهازك. نزّل نسخة احتياطية بانتظام، وخصوصًا قبل ما تغيّر الموبايل.</p>' +
     '<button class="btn block ghost" id="exportBtn">⬇️ نزّل نسخة احتياطية (JSON)</button>' +
@@ -773,6 +778,8 @@ addRoute(['settings'], function(){
     v.querySelectorAll('[data-m]').forEach(function(inp){ S.settings().monthlyPrices[inp.dataset.m] = Number(inp.value)||0; });
     S.save(); U.toast('اتحفظت الأسعار');
   };
+  document.getElementById('digAr').onclick = function(){ S.settings().digits='ar'; S.save(); location.reload(); };
+  document.getElementById('digEn').onclick = function(){ S.settings().digits='en'; S.save(); location.reload(); };
   document.getElementById('exportBtn').onclick = function(){
     U.download('نسخة-الرياضيات-' + S.todayISO() + '.json', S.exportJSON());
   };

@@ -15,7 +15,8 @@ var DEFAULT = {
     currency: 'ج.م',
     prices: {1:100, 2:100, 3:120, 4:120, 5:150, 6:150},
     monthlyPrices: {1:400, 2:400, 3:500, 4:500, 5:600, 6:600},
-    currentGrade: 1
+    currentGrade: 1,
+    digits: 'ar'
   },
   students: [],
   timetable: [],   // {id,grade,day,time,duration,title,lessonId}
@@ -299,8 +300,13 @@ function storageEstimate(){
 
 /* ===== نصوص وأرقام ===== */
 var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+function digitMode(){
+  try { return (load().settings.digits === 'en') ? 'en' : 'ar'; } catch(e){ return 'ar'; }
+}
 function arDigits(v){
-  return String(v==null?'':v).replace(/[0-9]/g, function(d){ return AR_DIGITS.charAt(Number(d)); });
+  var str = String(v==null?'':v);
+  if (digitMode() === 'en') return str;
+  return str.replace(/[0-9]/g, function(d){ return AR_DIGITS.charAt(Number(d)); });
 }
 function num(n){
   var v = Number(n);
@@ -395,6 +401,6 @@ window.Store = {
   idbGet:idbGet, idbPut:idbPut, idbAll:idbAll, storageEstimate:storageEstimate,
   todayISO:todayISO, monthISO:monthISO, fmtDate:fmtDate, fmtMonth:fmtMonth, money:money, fmtSize:fmtSize,
   exportJSON:exportJSON, importJSON:importJSON, exportCSV:exportCSV,
-  fmt:fmt, num:num, arDigits:arDigits, escHtml:escHtml
+  fmt:fmt, num:num, arDigits:arDigits, escHtml:escHtml, digitMode:digitMode
 };
 })();

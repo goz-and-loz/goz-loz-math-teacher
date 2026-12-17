@@ -1,5 +1,5 @@
 /* sw.js — تشغيل أوفلاين */
-var CACHE = 'math-teacher-v1';
+var CACHE = 'math-teacher-v2';
 var ASSETS = [
   './',
   'index.html',

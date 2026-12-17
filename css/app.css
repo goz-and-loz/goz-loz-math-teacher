@@ -23,6 +23,7 @@ p{margin:.35rem 0}
 small,.small{font-size:.82rem}
 .muted{color:var(--ink-2)}
 .hidden{display:none !important}
+[hidden]{display:none !important}
 
 /* ===== الشريط العلوي ===== */
 .topbar{

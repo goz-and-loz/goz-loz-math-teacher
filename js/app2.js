@@ -736,6 +736,18 @@ addRoute(['settings'], function(){
   U.setTitle('الإعدادات');
   var s = S.settings();
   var html = '<h2 style="margin:0 0 .6rem">الإعدادات</h2>';
+  var g0 = S.grade();
+  var nStuds = S.students(g0).length, nSess = S.sessions(g0).length, nFiles = S.library().length;
+  var nPays = S.students(g0).reduce(function(n, st){ return n + S.paymentsOf(st.id).length; }, 0);
+  html += '<div class="card" style="border:2px solid #b91c1c"><h3 style="margin-top:0">⚠️ نسخة احتياطية — اقرا ده الأول</h3>' +
+    '<p class="small"><strong>بياناتك كلها على الموبايل ده بس. مفيش سيرفر ولا مزامنة.</strong> لو الموبايل ضاع أو اتكسر أو اتعمل له ريستور، كل حاجة تروح معاه إلا لو معاك نسخة احتياطية.</p>' +
+    '<p class="small muted">النسخة الاحتياطية فيها: الطلاب وبياناتهم، الحضور، درجات الامتحانات، الفلوس والمدفوعات، المواعيد، إعداداتك، وكمان أسماء كتبك في المكتبة وأرقام الصفحات اللي ربطتها بكل درس.<br>' +
+    '<strong>مش فيها ملفات الكتب نفسها (PDF أو صور)</strong> — الملفات بتفضل على جهازك، فخلي معاك أصلها في مكان تاني (درايف أو كمبيوتر).</p>' +
+    '<p class="small muted">عندك دلوقتي: ' + num(nStuds) + ' طالب، ' + num(nSess) + ' حصة، ' + num(nPays) + ' دفعة، ' + num(nFiles) + ' ملف في المكتبة (بدون الملفات).</p>' +
+    '<button class="btn block" id="exportBtn">⬇️ نزّل نسخة احتياطية الآن (JSON)</button>' +
+    '<input type="file" id="importFile" accept="application/json,.json" style="display:none">' +
+    '<button class="btn block ghost" id="importBtn" style="margin-top:.4rem">⬆️ استرجع من نسخة</button>' +
+    '<button class="btn block ghost" id="installBtn" style="margin-top:.4rem">📲 ثبّت البرنامج على الشاشة الرئيسية</button></div>';
   html += '<div class="card"><h3>بياناتك</h3>' +
     '<label class="field"><span>اسم المدرّس</span><input id="tName" type="text" value="' + esc(s.teacherName) + '"></label>' +
     '<label class="field"><span>المدرسة / السنتر</span><input id="tSchool" type="text" value="' + esc(s.school) + '"></label>' +
@@ -754,13 +766,6 @@ addRoute(['settings'], function(){
     '<p class="small muted">الكتب المصرية بتستخدم الأرقام العربية (٠١٢٣). لو تحب تظهر 0123 اختار اللاتينية.</p>' +
     '<div class="row"><button class="btn grow ' + (S.digitMode()==='ar' ? '' : 'ghost') + '" id="digAr">٠١٢٣ عربية</button>' +
     '<button class="btn grow ' + (S.digitMode()==='en' ? '' : 'ghost') + '" id="digEn">0123 لاتينية</button></div></div>';
-
-  html += '<div class="card"><h3>النسخ الاحتياطي</h3>' +
-    '<p class="small muted">كل البيانات على جهازك. نزّل نسخة احتياطية بانتظام، وخصوصًا قبل ما تغيّر الموبايل.</p>' +
-    '<button class="btn block ghost" id="exportBtn">⬇️ نزّل نسخة احتياطية (JSON)</button>' +
-    '<input type="file" id="importFile" accept="application/json,.json" style="display:none">' +
-    '<button class="btn block ghost" id="importBtn" style="margin-top:.4rem">⬆️ استرجع من نسخة</button>' +
-    '<button class="btn block ghost" id="installBtn" style="margin-top:.4rem">📲 ثبّت البرنامج على الشاشة الرئيسية</button></div>';
 
   html += '<div class="card"><h3>عن البرنامج</h3><p class="small muted">منهج الرياضيات للمرحلة الابتدائية (1-6) مبني على مقرر وزارة التربية والتعليم. الشرح والتمارين والحلول مكتوبة للبرنامج. كتبك وملفاتك بتتخزن على جهازك في «مكتبتي» ومش بتترفع على أي مكان.</p></div>';
 
@@ -782,6 +787,7 @@ addRoute(['settings'], function(){
   document.getElementById('digEn').onclick = function(){ S.settings().digits='en'; S.save(); location.reload(); };
   document.getElementById('exportBtn').onclick = function(){
     U.download('نسخة-الرياضيات-' + S.todayISO() + '.json', S.exportJSON());
+    U.toast('اتنزلت النسخة — من غير ملفات المكتبة');
   };
   document.getElementById('importBtn').onclick = function(){ document.getElementById('importFile').click(); };
   document.getElementById('importFile').onchange = function(e){
